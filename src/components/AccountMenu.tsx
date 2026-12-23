@@ -12,6 +12,7 @@ const download = (name: string, text: string, type: string) => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
+const builtOn = new Date(__BUILT_AT__).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const stamp = () => new Date().toISOString().slice(0, 10);
 
 export function AccountMenu() {
@@ -57,6 +58,7 @@ export function AccountMenu() {
           <button onClick={() => file.current?.click()}><Icon name="upload" size={16} /> Restore a backup…</button>
           <p className="menu-note">Tip: add Commonplace to your home screen. Long-press its icon for New list, Voice note and Drive mode shortcuts, and share from other apps straight into a note.</p>
           <button onClick={() => { setOpen(false); store.signOut(); }}><Icon name="logout" size={16} /> Sign out</button>
+          <p className="menu-note">Version {__APP_VERSION__}, updated {builtOn}</p>
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ''; }} />
         </Popover>
       )}
